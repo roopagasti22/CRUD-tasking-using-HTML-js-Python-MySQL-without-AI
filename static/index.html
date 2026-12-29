@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User CRUD</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-mark">UM</div>
+            <div>
+                <p class="eyebrow">User database</p>
+                <h1>User Management</h1>
+            </div>
+        </div>
+        <nav aria-label="Page actions">
+            <button class="nav-button" type="button" id="showCreate">+ New User</button>
+        </nav>
+    </header>
+
+    <main class="layout">
+        <aside class="panel form-panel" id="formPanel">
+            <div class="panel-heading">
+                <h2 id="formTitle">Create User</h2>
+                <button class="icon-button" type="button" id="cancelEdit" hidden aria-label="Cancel editing">Cancel</button>
+            </div>
+
+            <form id="userForm">
+                <input type="hidden" id="userId">
+
+                <label for="firstname">First Name</label>
+                <input id="firstname" name="firstname" type="text" maxlength="100" required>
+
+                <label for="lastname">Last Name</label>
+                <input id="lastname" name="lastname" type="text" maxlength="100" required>
+
+                <label for="emailid">Email</label>
+                <input id="emailid" name="emailid" type="email" maxlength="255" required>
+
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" minlength="6" maxlength="255" required>
+
+                <button class="primary-button" type="submit" id="saveButton">Create User</button>
+            </form>
+            <p class="message" id="formMessage" role="status"></p>
+        </aside>
+
+        <section class="panel table-panel">
+            <div class="table-toolbar">
+                <div class="title-with-count">
+                    <h2>Users</h2>
+                    <span class="count-badge" id="userCount">0</span>
+                </div>
+                <div class="search-wrap">
+                    <span aria-hidden="true">&#128269;</span>
+                    <input id="search" type="search" placeholder="Search users..." aria-label="Search users">
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>First Name</th>
+                            <th>Last Name</th>
+                            <th>Email</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTable"></tbody>
+                </table>
+            </div>
+            <p class="message" id="tableMessage" role="status"></p>
+        </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
